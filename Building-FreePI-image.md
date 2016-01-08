@@ -1,3 +1,4 @@
+```bash
 1. git clone git://github.com/kientzle/crochet-freebsd.git /root/crochet
 2. git clone git://github.com/gonzoua/u-boot-pi.git /root/crochet/u-boot-rpi
 3. svn checkout https://svn0.us-west.freebsd.org/base/head /usr/src
@@ -6,7 +7,7 @@
 
 6. cat > config.sh
 
-`board_setup RaspberryPi
+board_setup RaspberryPi
 option AutoSize
 customize_freebsd_partition () {
     pw moduser root -V ${BOARD_FREEBSD_MOUNTPOINT}/etc/ -w yes
@@ -19,7 +20,7 @@ customize_freebsd_partition () {
     echo 'nameserver 192.168.1.1' >> ${BOARD_FREEBSD_MOUNTPOINT}/etc/resolv.conf
     echo 'hw.bcm2835.sdhci.hs="0"' >> ${BOARD_FREEBSD_MOUNTPOINT}/boot/loader.conf
     cp ${BOARD_FREEBSD_MOUNTPOINT}/usr/share/zoneinfo/America/Denver ${BOARD_FREEBSD_MOUNTPOINT}/etc/localtime
-}`
+}
 
 7. ./crochet.sh -c config.sh
 8. After compilation the image can be found in /root/crochet/work/Free*.img 

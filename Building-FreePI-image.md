@@ -1,7 +1,7 @@
 ```bash
-1. git clone git://github.com/kientzle/crochet-freebsd.git /root/crochet
-2. git clone git://github.com/gonzoua/u-boot-pi.git /root/crochet/u-boot-rpi
-3. svn checkout https://svn0.us-west.freebsd.org/base/head /usr/src
+1. git clone https://github.com/kientzle/crochet-freebsd.git /root/crochet
+2. git clone https://github.com/gonzoua/u-boot-pi.git /root/crochet/u-boot-rpi
+3. svnlite checkout https://svn0.us-west.freebsd.org/base/head /usr/src
 4. cd /usr/src && make XDEV=arm XDEV_ARCH=armv6 xdev xdev-links
 5. cd /root/crochet
 

@@ -1,24 +1,22 @@
 ```bash
 1. git clone https://github.com/kientzle/crochet-freebsd.git /root/crochet
-2. git clone https://github.com/gonzoua/u-boot-pi.git /root/crochet/u-boot-rpi
+2. pkg add u-boot-rpi2
 3. svnlite checkout https://svn0.us-west.freebsd.org/base/head /usr/src
-4. cd /usr/src && make XDEV=arm XDEV_ARCH=armv6 xdev xdev-links
-5. cd /root/crochet
+4. cd /root/crochet
 
-6. cat > config.sh
+5. cat > config.sh
 
-board_setup RaspberryPi
-option AutoSize
-customize_freebsd_partition () {
-    pw moduser root -V ${BOARD_FREEBSD_MOUNTPOINT}/etc/ -w yes
-    sed -i '' 's/^#PermitRootLogin.*/PermitRootLogin yes/' ${BOARD_FREEBSD_MOUNTPOINT}/etc/ssh/sshd_config
-    sed -i '' '/^ifconfig_ue0/d' ${BOARD_FREEBSD_MOUNTPOINT}/etc/rc.conf
-    echo 'ifconfig_ue0="inet 192.168.1.100/24"' >> ${BOARD_FREEBSD_MOUNTPOINT}/etc/rc.conf
-    echo 'defaultrouter="192.168.1.1"' >> ${BOARD_FREEBSD_MOUNTPOINT}/etc/rc.conf
-    echo 'nameserver 192.168.1.1' >> ${BOARD_FREEBSD_MOUNTPOINT}/etc/resolv.conf
-    echo 'hw.bcm2835.sdhci.hs="0"' >> ${BOARD_FREEBSD_MOUNTPOINT}/boot/loader.conf
-    cp ${BOARD_FREEBSD_MOUNTPOINT}/usr/share/zoneinfo/America/Montreal ${BOARD_FREEBSD_MOUNTPOINT}/etc/localtime
-}
+board_setup RaspberryPi2
+#board_setup VersatilePB
+option ImageSize 1950mb
+option Growfs
+option User ptg
+option SwapFile 1024mb deferred
+WORLDJOBS="-j 8"
+KERNJOBS="-j 8"
+
+#customize_freebsd_partition () {
+#}
 
 7. ./crochet.sh -c config.sh
 8. After compilation the image can be found in /root/crochet/work/Free*.img 

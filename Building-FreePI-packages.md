@@ -9,22 +9,25 @@
 
 7. cat > /usr/local/etc/poudriere.d/11armv632-pkglist
 
+#dns/dnsmasq
 #lang/python27
 #net/hping
 #net/proxychains-ng
-#net-mgmt/iftop
 #net-mgmt/ettercap
+#net-mgmt/iftop
 #security/firewalk
 #security/nmap
+#security/openvpn
+#security/strongswan
 #sysutils/freecolor
+#sysutils/pftop
 #sysutils/tmux
 #www/squid
 #www/squidguard
-#sysutils/pftop
+#editors/vim-lite
+#x11-drivers/xf86-video-scfb
 #x11-wm/enlightenment
 #x11/xorg
-#x11-drivers/xf86-video-scfb
-
 
 8. cat > /usr/local/etc/poudriere.d/11armv632-make.conf
 

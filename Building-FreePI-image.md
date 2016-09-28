@@ -20,6 +20,5 @@ KERNJOBS="-j 8"
 #}
 
 8. Add desired options to your RPI2 kernel configuration
-
 9. ./crochet.sh -c config.sh
 10. After compilation the image can be found in /root/crochet/work/Free*.img 

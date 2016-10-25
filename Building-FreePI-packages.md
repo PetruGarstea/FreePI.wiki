@@ -4,6 +4,7 @@
 
 3. binmiscctl add armv6 --interpreter "/usr/local/bin/qemu-arm-static" --magic "\x7f\x45\x4c\x46\x01\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x28\x00" --mask  "\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff" --size 20 --set-enabled
 
+4. svnlite checkout svn://svn.freebsd.org/base/head /usr/src
 5. poudriere jail -c -j 11armv632 -m svn+https -v head -a arm.armv6 -x
 6. poudriere ports -c -M /usr/ports
 

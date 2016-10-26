@@ -8,16 +8,12 @@
 6. cat > config.sh
 
 board_setup RaspberryPi2
-#board_setup VersatilePB
 option ImageSize 1950mb
 option Growfs
 option User ptg
 option SwapFile 1024mb deferred
 WORLDJOBS="-j 8"
 KERNJOBS="-j 8"
-
-#customize_freebsd_partition () {
-#}
 
 8. Add desired options to your RPI2 kernel configuration
 9. ./crochet.sh -c config.sh

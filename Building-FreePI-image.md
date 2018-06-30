@@ -1,6 +1,6 @@
 ```bash
 1. pkg install git
-2. git clone https://github.com/kientzle/crochet-freebsd.git /root/crochet
+2. git clone https://github.com/freebsd/crochet.git /root/crochet
 3. pkg install u-boot-rpi2
 4. svnlite checkout svn://svn.freebsd.org/base/head /usr/src
 5. cd /root/crochet

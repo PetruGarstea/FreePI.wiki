@@ -3,6 +3,7 @@
 2. git clone https://github.com/freebsd/crochet.git /root/crochet
 3. pkg install u-boot-rpi2
 4. svnlite checkout svn://svn.freebsd.org/base/head /usr/src
+#svnlite checkout svn://svn.freebsd.org/base/releng/11.2/ /usr/src
 5. cd /root/crochet
 
 6. cat > config.sh
